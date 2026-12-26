@@ -1,41 +1,67 @@
+
 # ClearStep AI 🧭
 
-**Turn confusing messages into clearer next steps.**
+Turn confusing messages into clearer next steps.
 
-ClearStep AI is a student-built Streamlit prototype for organizing letters, notices, instructions, and messages. AI mode can produce a plain-language explanation, checklist, or summary. Demo mode is deliberately labelled and only extracts text plus general reminders; it is not an AI model and should not be treated as a reliable interpretation.
+ClearStep AI is a student-built Streamlit application that helps organize letters, notices, instructions, and messages into understandable output.
 
 ## Features
-- Three output styles: explanation, checklist, and short summary
-- Optional OpenAI API-powered output (API key entered in the app)
-- Clearly labelled demo mode without a key
-- General reminders about links, codes, payments, and urgency
-- Downloadable text output
 
-## Run locally
-1. Install Python 3.10+.
-2. Download/clone this repository and open its folder.
-3. (Recommended) Create and activate a virtual environment.
-4. Run:
+- Gemini AI-powered plain-language explanations.
+- Checklists of practical next steps.
+- Short summaries.
+- Demo mode when no API key is configured.
+- General safety reminders about links, codes, payments, and urgency.
+- Downloadable text output.
 
-```bash
-pip install -r requirements.txt
-streamlit run app.py
-```
+## AI integration
 
-## AI mode
-Enter your API key in the app sidebar. The app does not save it to a file. Never commit API keys or paste sensitive personal data into the app. AI mode requires API access and may incur costs.
+ClearStep AI uses Google's Gemini API through the official
+`google-genai` Python SDK.
+
+The application uses the Gemini 2.5 Flash-Lite model.
+Eligible free-tier usage is subject to Google's quotas and terms.
+
+Configure the API key through Streamlit Community Cloud
+App Settings → Secrets:
+
+GEMINI_API_KEY = "your-api-key"
+
+Never commit API keys to GitHub.
 
 ## Demo mode
-With no API key, the app uses simple rules to extract text and show generic reminders. It does not understand the content or verify sender identity.
 
-## Safety & limitations
-- Do not paste passwords, OTPs, account numbers, full addresses, or sensitive personal data.
-- AI output may be wrong or omit important information. Verify dates, fees, legal obligations, and other critical details with the original sender or a qualified professional.
-- This app does not verify sender or link authenticity.
-- No accuracy, safety, or placement guarantee is claimed.
+Without a configured API key, the application uses
+simple rules to extract text and show general reminders.
+Demo mode is not a genuine AI interpretation.
+
+## Run locally
+
+Install Python 3.10+.
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+Run the application:
+
+streamlit run app.py
+
+## Tests
+
+python -m unittest discover -v
+
+## Safety and limitations
+
+- Do not paste passwords, OTPs, account numbers,
+  full addresses, or sensitive personal data.
+- AI output may be wrong or incomplete.
+- Verify dates, fees, and important obligations
+  with the original sender or a qualified professional.
+- The application does not verify sender or link authenticity.
 
 ## Project structure
-```
+
 ClearStep-AI/
 ├── app.py
 ├── core.py
@@ -43,14 +69,8 @@ ClearStep-AI/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
-└── tests/
-    └── test_core.py
-```
-
-## Run tests
-```bash
-python -m unittest discover -s tests -v
-```
+└── test_core.py
 
 ## License
-MIT.
+
+See LICENSE.
