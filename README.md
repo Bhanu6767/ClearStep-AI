@@ -1,66 +1,85 @@
-
-# ClearStep AI 🧭
+🧭 ClearStep AI
 
 Turn confusing messages into clearer next steps.
 
-ClearStep AI is a student-built Streamlit application that helps organize letters, notices, instructions, and messages into understandable output.
+ClearStep AI is a student-built Streamlit application designed to help users understand confusing letters, notices, instructions and everyday messages.
 
-## Features
+It organizes pasted text into simple explanations, practical checklists and short summaries.
 
-- Gemini AI-powered plain-language explanations.
-- Checklists of practical next steps.
-- Short summaries.
-- Demo mode when no API key is configured.
-- General safety reminders about links, codes, payments, and urgency.
-- Downloadable text output.
+🎯 Project Objective
 
-## AI integration
+To make complicated written information easier to understand by presenting it in a clear and organized format.
 
-ClearStep AI uses Google's Gemini API through the official
-`google-genai` Python SDK.
+✨ Features
 
-The application uses the Gemini 2.5 Flash-Lite model.
-Eligible free-tier usage is subject to Google's quotas and terms.
+* AI-powered explanations: Uses Google’s Gemini API to simplify written information.
+* Action checklists: Organizes possible next steps into a checklist.
+* Short summaries: Presents the main points in a concise format.
+* Demo mode: Provides basic rule-based text extraction and general reminders without an API key.
+* Safety reminders: Highlights common concerns involving links, payment requests, verification codes and urgency.
+* Downloadable output: Allows users to download generated text.
 
-Configure the API key through Streamlit Community Cloud
-App Settings → Secrets:
+🛠️ Technologies Used
+
+* Python
+* Streamlit
+* Google Gemini API
+* Google GenAI Python SDK
+* Git and GitHub
+
+🤖 AI Integration
+
+The application integrates Google’s Gemini API using the official google-genai Python SDK.
+
+* Model: Gemini 2.5 Flash-Lite
+* API key is configured through Streamlit Community Cloud Secrets.
+* Eligible free-tier usage depends on Google’s quotas and terms.
+
+API key configuration:
+
+Add the following to Streamlit Community Cloud App Settings → Secrets:
 
 GEMINI_API_KEY = "your-api-key"
 
-Never commit API keys to GitHub.
+Never publish your actual API key in the repository.
 
-## Demo mode
+🧪 Demo Mode
 
-Without a configured API key, the application uses
-simple rules to extract text and show general reminders.
-Demo mode is not a genuine AI interpretation.
+When no API key is configured, ClearStep AI switches to demo mode.
 
-## Run locally
+Demo mode uses basic rules to extract text and display general safety reminders. It does not provide genuine AI-powered interpretation.
 
-Install Python 3.10+.
+🚀 Run Locally
 
-Install dependencies:
+Requirements: Python 3.10+
+
+1. Clone the repository:
+
+git clone https://github.com/Bhanu6767/ClearStep-AI.git
+cd ClearStep-AI
+
+2. Install dependencies:
 
 pip install -r requirements.txt
 
-Run the application:
+3. Start the application:
 
 streamlit run app.py
 
-## Tests
+🧪 Tests
+
+Run the automated tests:
 
 python -m unittest discover -v
 
-## Safety and limitations
+🔒 Safety and Limitations
 
-- Do not paste passwords, OTPs, account numbers,
-  full addresses, or sensitive personal data.
-- AI output may be wrong or incomplete.
-- Verify dates, fees, and important obligations
-  with the original sender or a qualified professional.
-- The application does not verify sender or link authenticity.
+* Do not paste passwords, OTPs, account numbers, full addresses or sensitive personal information.
+* AI-generated output may be incorrect or incomplete.
+* Verify important dates, fees and obligations with the original sender or a qualified professional.
+* The application does not verify the authenticity of senders or links.
 
-## Project structure
+📁 Project Structure
 
 ClearStep-AI/
 ├── app.py
@@ -71,6 +90,12 @@ ClearStep-AI/
 ├── .gitignore
 └── test_core.py
 
-## License
+🎓 Project Information
 
-See LICENSE.
+Created as a student project to practise Python application development, Streamlit and AI integration.
+
+Developer: Bhanu Partap Singh
+
+📄 License
+
+See the LICENSE file for license information.
